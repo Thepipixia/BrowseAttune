@@ -1,0 +1,55 @@
+:global(*) { box-sizing: border-box; }
+:global(html), :global(body), :global(#root) { width: 100%; height: 100%; margin: 0; }
+:global(body) { overflow: hidden; font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8f7ef; }
+:global(button), :global(textarea), :global(input), :global(select) { font: inherit; }
+:global(button:focus-visible), :global(textarea:focus-visible), :global(input:focus-visible), :global(select:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.app { position: relative; display: grid; grid-template-rows: 64px minmax(0, 1fr) auto; width: 100%; min-width: 320px; height: 100dvh; color: var(--color-text); background: var(--color-surface); overflow: hidden; }
+.loading { display: grid; place-items: center; height: 100dvh; color: #777; background: #fff; font-size: 14px; }
+.topbar { position: relative; z-index: 3; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; padding: 8px 12px; background: rgb(255 255 255 / 0.94); backdrop-filter: blur(14px); }
+.topIconButton, .titleButton { border: 0; background: transparent; cursor: pointer; }
+.topIconButton { display: grid; place-items: center; width: 40px; height: 40px; color: var(--color-secondary-text); border-radius: 12px; }
+.topIconButton:hover { background: var(--color-subtle-surface); color: var(--color-text); }
+.titleButton { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; padding: 8px; overflow: hidden; color: var(--color-text); font-size: 16px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.messages { display: flex; flex-direction: column; gap: 20px; min-height: 0; padding: 18px 18px 26px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ddd transparent; }
+.emptyState { display: grid; justify-items: center; align-content: center; flex: 1; min-height: 55vh; text-align: center; animation: fadeIn 320ms ease-out; }
+.piMark { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border: 1px solid var(--color-border); border-radius: 15px; color: var(--color-accent); background: var(--color-accent-soft); font: 700 24px/1 Georgia, serif; }
+.emptyState h1 { margin: 0; font-size: 24px; letter-spacing: -0.04em; }
+.emptyState p { margin: 7px 0 0; color: var(--color-secondary-text); font-size: 14px; }
+.userMessage { display: grid; justify-items: end; align-self: end; max-width: min(86%, 560px); animation: messageIn 180ms ease-out; }
+.assistantMessage { display: grid; justify-items: start; align-self: start; width: min(100%, 680px); animation: messageIn 180ms ease-out; }
+.messageContent { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.68; }
+.userMessage .messageContent { padding: 11px 14px; border-radius: 19px 19px 6px 19px; background: var(--color-subtle-surface); }
+.assistantMessage .messageContent { color: var(--color-text); font-weight: 510; }
+.finalAnswer { width: 100%; margin-top: 18px; }
+.messageMeta { display: flex; align-items: center; gap: 6px; min-height: 25px; margin-top: 5px; color: var(--color-muted-text); font-size: 11px; }
+.messageMeta button { display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 8px; color: inherit; background: transparent; cursor: pointer; }
+.messageMeta button:hover { color: var(--color-text); background: var(--color-subtle-surface); }
+.senderWrapper { position: relative; z-index: 4; margin: 0 10px 12px; }
+.workspaceButton, .workspaceButtonActive { max-width: 150px; }
+.workspaceButton :global(span:last-child), .workspaceButtonActive :global(span:last-child) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspaceButtonActive { color: var(--color-accent); background: var(--color-accent-soft); }
+.workspaceError { position: absolute; right: 4px; bottom: calc(100% + 8px); left: 4px; padding: 9px 11px; border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-danger); background: var(--color-surface); box-shadow: 0 8px 24px rgb(20 22 26 / 0.12); font-size: 12px; }
+.sidebar { position: absolute; inset: 0 auto 0 0; z-index: 12; display: flex; flex-direction: column; width: min(86%, 340px); padding: 16px; background: #fbfbfa; box-shadow: 18px 0 60px rgb(20 22 26 / 0.12); transform: translateX(-105%); transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
+.sidebarOpen { transform: translateX(0); }
+.sidebar header { display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 4px; }
+.sidebar header strong { font-size: 18px; letter-spacing: -0.03em; }
+.sidebar header button, .settingsButton { border: 0; background: transparent; cursor: pointer; }
+.sidebar header button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--color-secondary-text); }
+.newChatButton { display: flex; align-items: center; justify-content: center; gap: 8px; height: 43px; margin: 13px 0 14px; border: 0; border-radius: 13px; color: white; background: var(--color-text); font-weight: 650; cursor: pointer; }
+.conversationList { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow-y: auto; }
+.conversationItem { display: grid; grid-template-columns: minmax(0, 1fr) 34px; align-items: center; border-radius: 13px; }
+.conversationItem:hover, .activeConversation { background: #eeeeec; }
+.conversationItem > button { min-width: 0; border: 0; background: transparent; cursor: pointer; }
+.conversationItem > button:first-child { display: grid; gap: 3px; padding: 10px 11px; text-align: left; }
+.conversationItem span { overflow: hidden; color: var(--color-text); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.conversationItem small { color: var(--color-muted-text); font-size: 10px; }
+.deleteButton { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px !important; color: var(--color-muted-text); opacity: 0; }
+.conversationItem:hover .deleteButton { opacity: 1; }
+.deleteButton:hover { color: var(--color-danger); background: white; }
+.settingsButton { display: flex; align-items: center; gap: 9px; height: 43px; margin-top: auto; padding: 0 12px; border-radius: 12px; color: var(--color-secondary-text); font-size: 13px; }
+.settingsButton:hover { background: #eee; color: var(--color-text); }
+.sidebarBackdrop { position: absolute; inset: 0; z-index: 11; border: 0; background: rgb(23 25 28 / 0.12); backdrop-filter: blur(2px); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(7px); } }
+@keyframes messageIn { from { opacity: 0; transform: translateY(5px); } }
+@media (min-width: 700px) { .senderWrapper { margin-inline: max(18px, calc((100% - 760px) / 2)); } .messages { padding-inline: max(24px, calc((100% - 780px) / 2)); } }
+@media (prefers-reduced-motion: reduce) { .emptyState, .userMessage, .assistantMessage { animation: none; } .sidebar { transition: none; } }

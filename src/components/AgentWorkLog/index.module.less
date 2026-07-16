@@ -1,0 +1,133 @@
+.workLog {
+  width: 100%;
+}
+
+.headerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: auto;
+  color: var(--color-secondary-text);
+  font-size: 14px;
+  font-weight: 560;
+}
+
+// JDI/antd small text Button 自带左右 padding，需提高优先级清掉。
+.headerButton:global(.ant-btn-sm),
+.headerButton:global(.jdi-btn-sm) {
+  padding: 0 0 10px;
+  font-size: 14px;
+}
+
+.caret {
+  transition: transform 180ms ease;
+}
+
+.caretExpanded {
+  transform: rotate(180deg);
+}
+
+.divider {
+  width: 100%;
+  border-top: 1px solid var(--color-border);
+}
+
+.details {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.thinking {
+  color: var(--color-secondary-text);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.narrative {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.toolTimelineEntry {
+  padding: 0 0 4px 14px;
+  border-left: 3px solid var(--color-accent-soft);
+}
+
+.toolEntry {
+  display: grid;
+  gap: 5px;
+}
+
+.toolRow {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--color-muted-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.brand {
+  color: var(--color-danger);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.verb {
+  color: var(--color-secondary-text);
+}
+
+.target {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spinner,
+.successIcon,
+.cancelledIcon,
+.errorIcon {
+  flex: 0 0 auto;
+}
+
+.spinner {
+  color: var(--color-accent);
+  animation: spin 900ms linear infinite;
+}
+
+.successIcon {
+  color: var(--color-accent);
+}
+
+.cancelledIcon {
+  color: var(--color-muted-text);
+}
+
+.errorIcon,
+.toolError {
+  color: var(--color-danger);
+}
+
+.toolError {
+  padding-left: 40px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret { transition: none; }
+  .spinner { animation: none; }
+}

@@ -1,0 +1,53 @@
+.panel {
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 28px rgb(20 22 26 / 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 45px;
+  padding: 7px 10px 7px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title, .recommendationTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.title svg { color: var(--color-accent); }
+.content { padding: 13px 14px 14px; }
+.statusRow { display: grid; grid-template-columns: 9px minmax(0, 1fr); align-items: start; gap: 9px; }
+.statusDot { width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #32a76d; box-shadow: 0 0 0 4px rgb(50 167 109 / 0.12); }
+.statusRow div { display: grid; gap: 3px; min-width: 0; }
+.statusRow strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.statusRow small { overflow: hidden; color: var(--color-secondary-text); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.section { display: grid; gap: 8px; margin-top: 14px; }
+.sectionLabel { color: var(--color-secondary-text); font-size: 11px; font-weight: 650; }
+.parameterList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.parameter { display: grid; gap: 2px; min-width: 0; padding: 8px 9px; border-radius: 10px; background: var(--color-subtle-surface); }
+.parameter span, .parameter small { overflow: hidden; color: var(--color-secondary-text); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.parameter strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.pageTrail { display: flex; flex-wrap: wrap; gap: 5px; }
+.pageTrail span { max-width: 150px; overflow: hidden; padding: 4px 7px; border-radius: 7px; color: var(--color-secondary-text); background: var(--color-subtle-surface); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.muted, .empty { margin: 0; color: var(--color-secondary-text); font-size: 11px; line-height: 1.5; }
+.empty { padding: 14px; }
+.recommendations { display: grid; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid var(--color-border); background: var(--color-accent-soft); }
+.recommendationTitle { color: var(--color-accent); }
+.recommendation { display: grid; gap: 3px; padding: 9px 10px; border: 1px solid rgb(47 140 255 / 0.18); border-radius: 10px; background: var(--color-surface); }
+.recommendation strong { font-size: 12px; line-height: 1.45; }
+.recommendation span { color: var(--color-secondary-text); font-size: 10px; }
+
+@media (max-width: 420px) {
+  .parameterList { grid-template-columns: 1fr; }
+}
